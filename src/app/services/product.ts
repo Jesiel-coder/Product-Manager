@@ -1,6 +1,6 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, map, of, switchMap } from 'rxjs';
 import { Product } from '../models/product.model';
 
 @Service()
@@ -18,7 +18,26 @@ export class ProductService {
       params = params.set('category', filters.category);
     }
 
-    return this.http.get<Product[]>(this.apiUrl, { params });
+    return this.http.get<Product[]>(this.apiUrl, { params }).pipe(
+      switchMap((exactResults) => {
+        if (!filters || exactResults.length > 0) {
+          return of(exactResults);
+        }
+        return this.http.get<Product[]>(this.apiUrl).pipe(
+          map((allProducts) =>
+            allProducts.filter((item) => {
+              if (filters.name) {
+                return item.name.toLowerCase().includes(filters.name.toLowerCase());
+              }
+              if (filters.category) {
+                return item.category.toLowerCase().includes(filters.category.toLowerCase());
+              }
+              return true;
+            })
+          )
+        );
+      })
+    );
   }
 
   createProduct(product: Product): Observable<Product> {
