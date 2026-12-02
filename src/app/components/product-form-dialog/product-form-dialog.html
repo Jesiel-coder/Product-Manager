@@ -1,0 +1,50 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Editar Produto' : 'Novo Produto' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="form-container">
+    <mat-form-field appearance="outline">
+      <mat-label>Nome do Produto</mat-label>
+      <input matInput formControlName="name" placeholder="Ex: Teclado Mecânico" />
+      @if (form.get('name')?.hasError('required')) {
+        <mat-error>O nome é obrigatório.</mat-error>
+      }
+      @if (form.get('name')?.hasError('minlength')) {
+        <mat-error>Mínimo de 2 caracteres.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Categoria</mat-label>
+      <input matInput formControlName="category" placeholder="Ex: Periféricos" />
+      @if (form.get('category')?.hasError('required')) {
+        <mat-error>A categoria é obrigatória.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Preço (R$)</mat-label>
+      <input matInput type="number" step="0.01" formControlName="price" placeholder="0.00" />
+      @if (form.get('price')?.hasError('required')) {
+        <mat-error>O preço é obrigatório.</mat-error>
+      }
+      @if (form.get('price')?.hasError('min')) {
+        <mat-error>O preço deve ser maior que zero.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Descrição</mat-label>
+      <textarea matInput rows="3" formControlName="description" placeholder="Detalhes do produto"></textarea>
+      @if (form.get('description')?.hasError('required')) {
+        <mat-error>A descrição é obrigatória.</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="onSave()">
+    {{ isEditMode ? 'Salvar Alterações' : 'Cadastrar' }}
+  </button>
+</mat-dialog-actions>
