@@ -1,0 +1,18 @@
+{
+ "products": [
+ {
+ "id": 1,
+ "name": "Produto A",
+ "description": "Descrição do Produto A",
+ "price": 100.0,
+ "category": "Categoria A"
+ },
+ {
+ "id": 2,
+ "name": "Produto B",
+ "description": "Descrição do Produto B",
+ "price": 200.0,
+ "category": "Categoria B"
+ }
+ ]
+}
