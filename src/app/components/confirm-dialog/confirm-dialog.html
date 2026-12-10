@@ -1,0 +1,9 @@
+<h2 mat-dialog-title>Confirmar Exclusão</h2>
+<mat-dialog-content>
+  <p>Tem certeza que deseja excluir o produto <strong>{{ data.productName }}</strong>?</p>
+  <p>Esta ação não poderá ser desfeita.</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-flat-button color="warn" (click)="onConfirm()">Excluir</button>
+</mat-dialog-actions>

@@ -1,0 +1,19 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "teste teclado",
+      "description": "Descrição do Produto A",
+      "price": 100,
+      "category": "teclado"
+    },
+    {
+      "id": "2",
+      "name": "teste mouse",
+      "description": "Descrição do Produto B",
+      "price": 200,
+      "category": "mouse"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
